@@ -8,4 +8,5 @@ class Category(models.Model):
 class Food(models.Model):
     food_name=models.CharField(max_length=200)
     food_price=models.IntegerField()
+    image = models.ImageField(upload_to="food_images/", blank=True)
     category=models.ForeignKey(Category,on_delete=models.CASCADE)
