@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('add/',views.add_food),
     path("allfoods/",views.all_foods),
+    path('food/<int:id>/',views.single_food),
 ]
