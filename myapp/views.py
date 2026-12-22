@@ -25,8 +25,14 @@ def all_foods(request):
     return Response(Food_json_data)
 
 @api_view(['GET'])
-def single_food(request):
+def single_food(request,id):
     Food_data=Food.objects.get(id=id)
     FoodSerializer_obj=FoodSerializer(Food_data,many=False)
     Food_json_data=FoodSerializer_obj.data
     return Response(Food_json_data)
+
+
+@api_view(['DELETE'])
+def delete_food(request,id):
+    Food_data=Food.objects.get(id=id)
+    
