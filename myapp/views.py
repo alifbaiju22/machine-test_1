@@ -15,3 +15,11 @@ def add_food(request):
         FoodSerializer_obj.save()
         return Response({"Food is saved"})
     return Response(FoodSerializer_obj.errors)
+
+
+@api_view(['GET'])
+def all_foods(request):
+    Food_data=Food.objects.all()
+    FoodSerializer_obj=FoodSerializer(Food_data,many=True)
+    Food_json_data=FoodSerializer_obj.data
+    return Response(Food_json_data)

@@ -21,4 +21,5 @@ from myapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('add/',views.add_food),
+    path("allfoods/",views.all_foods),
 ]
